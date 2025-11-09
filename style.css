@@ -1,0 +1,188 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #ffb6c1, #ffc0cb);
+  margin: 0;
+  text-align: center;
+  color: #fff;
+}
+
+.nav {
+  background: rgba(255, 105, 180, 0.7);
+  padding: 10px;
+  border-bottom: 2px solid #fff;
+}
+
+.nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 40px;
+  border-radius: 20px;
+  width: 300px;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+}
+
+input {
+  margin: 10px;
+  padding: 10px;
+  width: 80%;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+
+button {
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ff1493;
+}
+
+.content {
+  margin: 50px;
+}
+
+.quote {
+  font-size: 1.2em;
+  margin: 10px;
+}
+
+.story p {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px auto;
+  width: 60%;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.gallery img {
+  width: 200px;
+  height: 200px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 0 10px pink;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Floating hearts animation */
+.hearts::before,
+.hearts::after {
+  content: "💖 💕 💞 💓 💗 💘 💝";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  font-size: 25px;
+  animation: floatHearts 15s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatHearts {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+/* 🌷 Background and Text */
+.sparkle-hearts {
+  background: linear-gradient(to bottom right, #ffd1dc, #ffc0cb, #ffb6c1);
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.center-text {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.center-text h1 {
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493; }
+}
+
+/* 🌸 Falling Hearts Animation */
+.fallingHeart {
+  position: fixed;
+  top: -2em;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 5px #fff);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Navigation bar */
+.nav {
+  background: rgba(255, 105, 180, 0.7);
+  padding: 10px;
+  border-bottom: 2px solid #fff;
+}
+
+.nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}

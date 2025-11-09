@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Story — Ragavi ❤️ Kalikumar</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff0f5, #ffe6f1);
+  overflow-x: hidden;
+}
+
+h1 {
+  text-align: center;
+  color: #ff4d6d;
+  margin-top: 30px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* floating spark hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff6b8a;
+  font-size: 14px;
+  animation: fall linear forwards;
+  opacity: 0.9;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 110, 150, 0.4));
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg) scale(1); opacity: 0; }
+}
+
+/* scrapbook cards */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 20px 80px;
+}
+
+.card {
+  width: 90%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(180, 50, 90, 0.15);
+  padding: 24px;
+  transform: rotateY(90deg);
+  animation: flipIn 1s forwards;
+  transform-origin: left;
+  background-image: url('https://i.imgur.com/qU4z8Xk.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-blend-mode: soft-light;
+}
+
+@keyframes flipIn {
+  from { transform: rotateY(90deg); opacity: 0; }
+  to { transform: rotateY(0deg); opacity: 1; }
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  color: #a1134c;
+}
+
+.card p {
+  color: #4b2342;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #70344e;
+  padding-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  margin: 20px auto;
+  background: #ff4d79;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+.button:hover {
+  background: white;
+  color: #ff4d79;
+  box-shadow: 0 0 15px #ff80ab;
+}
+</style>
+</head>
+<body>
+
+<h1>Our Scrapbook — Ragavi ❤️ Kalikumar</h1>
+
+<div class="container" id="container"></div>
+
+<div style="text-align:center;">
+  <a href="home.html" class="button" onclick="stopMusic()">Back to Home</a>
+</div>
+
+<footer>Made with love & sparkles ✨</footer>
+
+<!-- background music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="un_vizhigalil.mp3" type="audio/mp3">
+</audio>
+
+<script>
+/* STORY CONTENT */
+const story = [
+  {title: "Where it all began", text: "We met on September 4, 2020, at my cousin’s function. That moment stitched our hearts quietly together."},
+  {title: "A small request", text: "Later that day I sent you an Instagram request. You accepted — and the first 'hi' became hours of laughter."},
+  {title: "Friendship", text: "From casual chats to endless talks, friendship bloomed like soft roses in morning light."},
+  {title: "The confession", text: "You, born in 1995 — I, in 2004. You told me you loved me when I was in 12th / first year college. At first I said no, then my heart whispered yes."},
+  {title: "Miles apart", text: "When you went to Singapore and I started college, our story turned into a long-distance melody — video calls, messages, and care filling the miles."},
+  {title: "Meetings", text: "We met ten beautiful times. Each meeting felt like pages scented with forever."},
+  {title: "Still us", text: "Even now, we talk and video-call every day. Our love continues — gentle, strong, sparkling across time."}
+];
+
+/* GENERATE SCRAPBOOK PAGES */
+const container = document.getElementById("container");
+story.forEach((s, i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.animationDelay = (i * 0.5) + "s";
+  card.innerHTML = `<h2>${s.title}</h2><p>${s.text}</p>`;
+  container.appendChild(card);
+});
+
+/* FALLING HEARTS ANIMATION */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  heart.style.fontSize = (10 + Math.random() * 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 150);
+
+/* MUSIC CONTROL */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.5;
+
+window.addEventListener("beforeunload", () => {
+  bgMusic.pause();
+});
+
+function stopMusic() {
+  bgMusic.pause();
+}
+</script>
+
+</body>
+</html>
+
+
+
+

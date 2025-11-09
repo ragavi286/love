@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Love Diary 💖</title>
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.diary {
+  width: 80%;
+  height: 80vh;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+  transition: transform 1s ease, opacity 1s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.page.active {
+  opacity: 1;
+  transform: rotateY(0deg);
+}
+
+.page img {
+  width: auto;
+  height: 70%;
+  max-width: 90%;
+  object-fit: contain;  /* makes full photo visible */
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.page p {
+  margin-top: 15px;
+  font-size: 1.2em;
+  color: #b30059;
+  font-weight: 500;
+  text-align: center;
+}
+
+.heart {
+  position: fixed;
+  color: #ff6fb2;
+  font-size: 18px;
+  opacity: 0.8;
+  animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="diary" id="diary">
+  <div class="page active"><img src="im1.jpg"><p>Comfort Zone 😘</p></div>
+  <div class="page"><img src="im2.jpg"><p>The day we couldn’t stop laughing 💕</p></div>
+  <div class="page"><img src="im3.jpg"><p>Every glance felt like magic ✨</p></div>
+  <div class="page"><img src="im4.jpg"><p>Our special day 💍</p></div>
+  <div class="page"><img src="im5.jpg"><p>Love from miles away 🌏</p></div>
+  <div class="page"><img src="im6.jpg"><p>Singapore calls, but heart stays 💖</p></div>
+  <div class="page"><img src="im7.jpg"><p>Ten times met, infinite hearts beat 💓</p></div>
+  <div class="page"><img src="im8.jpg"><p>Our first smile together 💫</p></div>
+</div>
+
+<audio id="bg-music" loop>
+  <source src="anbea_yen_anbea.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Music play when page opens
+const music = document.getElementById("bg-music");
+music.play().catch(() => {
+  console.log("Autoplay blocked — click to play manually");
+});
+
+// Stop music when leaving page
+window.addEventListener("beforeunload", () => music.pause());
+
+// Auto page flip
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+setInterval(() => {
+  pages[current].classList.remove("active");
+  current = (current + 1) % pages.length;
+  pages[current].classList.add("active");
+}, 3000);
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "&#10084;";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
+
+
+
+
